@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator Pro X</title>
+    <meta name="description" content="Premium calculator UI with glassmorphism styling and animated theme transitions.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+
+<body data-theme="dark">
+    <div class="background" aria-hidden="true">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+    </div>
+
+    <main class="app">
+        <section class="calculator-shell">
+            <header class="header">
+                <div class="header-left">
+                    <div class="logo">
+                        <span class="logo-icon"><i class="fa-solid fa-calculator"></i></span>
+                        <div>
+                            <p class="eyebrow">Premium Calculator</p>
+                            <h1>Calculator</h1>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button id="speakerBtn" class="icon-toggle speaker-toggle" type="button"
+                        aria-label="Toggle voice output" aria-pressed="true">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                    <button id="microphoneBtn" class="icon-toggle microphone-toggle" type="button"
+                        aria-label="Start voice input" aria-pressed="false">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+
+                    <button id="themeBtn" class="theme-toggle" type="button" aria-label="Toggle theme"
+                        aria-pressed="false">
+                        <span class="toggle-track">
+                            <i class="fa-solid fa-moon"></i>
+                        </span>
+                    </button>
+                </div>
+            </header>
+
+            <section class="calculator glass-card">
+                <div class="display">
+                    <div id="expression" class="expression" aria-live="polite">0</div>
+                    <input id="result" type="text" readonly aria-label="Current calculator result" value="0">
+                </div>
+
+                <div class="scientific">
+                    <button type="button" data-value="sin(">sin</button>
+                    <button type="button" data-value="cos(">cos</button>
+                    <button type="button" data-value="tan(">tan</button>
+                    <button type="button" data-value="sqrt(">√</button>
+
+                    <button type="button" data-value="log(">log</button>
+                    <button type="button" data-value="ln(">ln</button>
+                    <button type="button" data-value="(">(</button>
+                    <button type="button" data-value=")">)</button>
+
+                    <button type="button" data-value="pi">π</button>
+                    <button type="button" data-value="e">e</button>
+                    <button type="button" data-action="square">x²</button>
+                    <button type="button" data-action="cube">x³</button>
+                </div>
+
+                <div class="buttons">
+                    <button type="button" class="danger" data-action="clear">AC</button>
+                    <button type="button" class="warning" data-action="delete">
+                        <i class="fa-solid fa-delete-left"></i>
+                    </button>
+                    <button type="button" class="operator" data-value="%">%</button>
+                    <button type="button" class="operator" data-value="/">÷</button>
+
+                    <button type="button" data-value="7">7</button>
+                    <button type="button" data-value="8">8</button>
+                    <button type="button" data-value="9">9</button>
+                    <button type="button" class="operator" data-value="*">×</button>
+
+                    <button type="button" data-value="4">4</button>
+                    <button type="button" data-value="5">5</button>
+                    <button type="button" data-value="6">6</button>
+                    <button type="button" class="operator" data-value="-">−</button>
+
+                    <button type="button" data-value="1">1</button>
+                    <button type="button" data-value="2">2</button>
+                    <button type="button" data-value="3">3</button>
+                    <button type="button" class="operator" data-value="+">+</button>
+
+                    <button type="button" data-action="plusminus">±</button>
+                    <button type="button" data-value="0">0</button>
+                    <button type="button" data-value=".">.</button>
+                    <button type="button" class="equal" data-action="calculate">=</button>
+                </div>
+            </section>
+        </section>
+
+        <aside class="history glass-card">
+            <div class="history-header">
+                <h2>
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    History
+                </h2>
+
+                <button id="clearHistory" class="clear-history" type="button" aria-label="Clear history">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
+
+            <div id="historyList" class="history-list"></div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
